@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Mohamed Ibramsha - Full Stack Developer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">Portfolio</div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><button id="adminBtn" class="admin-btn"><i class="fas fa-lock"></i> Admin</button></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Password Modal -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Admin Access</h2>
+            <p>Enter password to enable editing mode:</p>
+            <input type="password" id="passwordInput" placeholder="Enter password" autocomplete="off">
+            <button id="submitPassword" class="btn-primary">Submit</button>
+            <p id="passwordError" class="error-message"></p>
+        </div>
+    </div>
+
+    <!-- Add Skill Modal -->
+    <div id="addSkillModal" class="modal">
+        <div class="modal-content">
+            <span class="close-skill-modal">&times;</span>
+            <h2>Add New Skill</h2>
+            <div class="form-group">
+                <label>Skill Name:</label>
+                <input type="text" id="skillName" placeholder="e.g., Node.js" required>
+            </div>
+            <div class="form-group">
+                <label>Skill Category:</label>
+                <select id="skillCategory" required>
+                    <option value="frontend">Frontend Skills</option>
+                    <option value="backend">Backend Skills</option>
+                    <option value="editing">Editing Skills</option>
+                    <option value="design">Design Skills</option>
+                    <option value="other">Other Skills</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Icon (Image URL or Font Awesome class):</label>
+                <input type="text" id="skillIcon" placeholder="e.g., https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg or fab fa-node-js" required>
+                <small>Enter image URL (e.g., from <a href="https://devicon.dev" target="_blank">Devicon</a>) or Font Awesome class (e.g., fab fa-node-js)</small>
+            </div>
+            <button id="addSkillBtn" class="btn-primary">Add Skill</button>
+            <p id="skillError" class="error-message"></p>
+        </div>
+    </div>
+
+    <!-- Profile Picture Modal -->
+    <div id="profilePicModal" class="modal">
+        <div class="modal-content">
+            <span class="close-profile-modal">&times;</span>
+            <h2>Change Profile Picture</h2>
+            <div class="form-group">
+                <label>Upload Image:</label>
+                <input type="file" id="profilePicFile" accept="image/*" style="margin-bottom: 1rem;">
+                <small>Or enter image URL:</small>
+            </div>
+            <div class="form-group">
+                <label>Image URL:</label>
+                <input type="text" id="profilePicUrl" placeholder="https://example.com/image.jpg">
+            </div>
+            <button id="saveProfilePic" class="btn-primary">Save Profile Picture</button>
+            <p id="profilePicError" class="error-message"></p>
+        </div>
+    </div>
+
+    <!-- Add Project Modal -->
+    <div id="addProjectModal" class="modal">
+        <div class="modal-content">
+            <span class="close-project-modal">&times;</span>
+            <h2>Add New Project</h2>
+            <div class="form-group">
+                <label>Project Title:</label>
+                <input type="text" id="projectTitle" placeholder="e.g., E-commerce Platform" required>
+            </div>
+            <div class="form-group">
+                <label>Project Type:</label>
+                <input type="text" id="projectType" placeholder="e.g., Personal Project" required>
+            </div>
+            <div class="form-group">
+                <label>Description:</label>
+                <textarea id="projectDescription" rows="4" placeholder="Describe your project..." required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Icon Class (Font Awesome):</label>
+                <input type="text" id="projectIcon" placeholder="e.g., fas fa-shopping-cart" required>
+            </div>
+            <div class="form-group">
+                <label>Technologies (comma separated):</label>
+                <input type="text" id="projectTech" placeholder="e.g., React, Node.js, MongoDB" required>
+            </div>
+            <button id="addProjectBtn" class="btn-primary">Add Project</button>
+            <p id="projectError" class="error-message"></p>
+        </div>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="home-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="profile-picture-container">
+                    <img src="https://via.placeholder.com/200" alt="Mohamed Ibramsha" id="profilePicture" class="profile-picture" data-editable="true">
+                    <button id="changeProfilePic" class="change-pic-btn" style="display: none;" title="Change Photo">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                </div>
+                <h1 class="hero-title" data-editable="true">Hi, I'm <span class="highlight">Mohamed Ibramsha</span></h1>
+                <p class="hero-subtitle" data-editable="true">Python Full Stack Developer</p>
+                <p class="hero-description" data-editable="true">Passionate about building innovative web applications and solving complex problems</p>
+            </div>
+            <div class="hero-image">
+                <div class="floating-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                <a href="#projects" class="btn btn-secondary">View Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <div class="info-item" data-editable="true">
+                        <i class="fas fa-user"></i>
+                        <span><strong>Name:</strong> Mohamed Ibramsha</span>
+                    </div>
+                    <div class="info-item" data-editable="true">
+                        <i class="fas fa-envelope"></i>
+                        <span><strong>Email:</strong> ibramsha122003@gmail.com</span>
+                    </div>
+                    <div class="info-item" data-editable="true">
+                        <i class="fas fa-phone"></i>
+                        <span><strong>Phone:</strong> 9965839250</span>
+                    </div>
+                    <div class="info-item" data-editable="true">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span><strong>Degree:</strong> MSc Computer Science</span>
+                    </div>
+                    <div class="info-item" data-editable="true">
+                        <i class="fas fa-project-diagram"></i>
+                        <span><strong>Final Year Project:</strong> AI Traffic Management System</span>
+                    </div>
+                    <div class="info-item" data-editable="true">
+                        <i class="fab fa-linkedin"></i>
+                        <span><strong>LinkedIn:</strong> <span id="linkedinId">Add LinkedIn ID</span></span>
+                    </div>
+                    <div class="about-description" data-editable="true">
+                        <p>I am a passionate Python Full Stack Developer with expertise in building scalable web applications. Currently pursuing my MSc in Computer Science, I have worked on innovative projects including an AI Traffic Management System. I enjoy solving complex problems and creating user-friendly solutions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section">
+        <div class="container">
+            <h2 class="section-title">Skills</h2>
+            <div id="addSkillBtnContainer" style="display: none; text-align: center; margin-bottom: 2rem;">
+                <button id="showAddSkillModal" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add Skill
+                </button>
+            </div>
+            <div class="skills-container">
+                <div class="skills-category">
+                    <h3>Frontend Skills</h3>
+                    <div class="skills-grid" id="frontendSkillsGrid">
+                        <div class="skill-item" data-editable="true" data-skill="HTML">
+                            <img src="https://img.icons8.com/color/96/html-5.png" alt="HTML" class="skill-image" style="filter: none;">
+                            <span>HTML</span>
+                        </div>
+                        <div class="skill-item" data-editable="true" data-skill="CSS">
+                            <img src="https://img.icons8.com/color/96/css3.png" alt="CSS" class="skill-image" style="filter: none;">
+                            <span>CSS</span>
+                        </div>
+                        <div class="skill-item" data-editable="true" data-skill="JavaScript">
+                            <img src="https://img.icons8.com/color/96/javascript.png" alt="JavaScript" class="skill-image" style="filter: none;">
+                            <span>JavaScript</span>
+                        </div>
+                        <div class="skill-item" data-editable="true" data-skill="React">
+                            <img src="https://img.icons8.com/color/96/react-native.png" alt="React" class="skill-image" style="filter: none;">
+                            <span>React</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skills-category">
+                    <h3>Backend Skills</h3>
+                    <div class="skills-grid" id="backendSkillsGrid">
+                        <div class="skill-item" data-editable="true" data-skill="Python">
+                            <img src="https://img.icons8.com/color/96/python.png" alt="Python" class="skill-image" style="filter: none;">
+                            <span>Python</span>
+                        </div>
+                        <div class="skill-item" data-editable="true" data-skill="Django">
+                            <img src="https://img.icons8.com/color/96/django.png" alt="Django" class="skill-image" style="filter: none;">
+                            <span>Django</span>
+                        </div>
+                        <div class="skill-item" data-editable="true" data-skill="SQL">
+                            <img src="https://img.icons8.com/color/96/mysql-logo.png" alt="SQL" class="skill-image" style="filter: none;">
+                            <span>SQL</span>
+                        </div>
+                        <div class="skill-item" data-editable="true" data-skill="API">
+                            <img src="https://img.icons8.com/color/96/api.png" alt="API" class="skill-image" style="filter: none;">
+                            <span>API</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skills-category">
+                    <h3>Editing Skills</h3>
+                    <div class="skills-grid" id="editingSkillsGrid">
+                        <div class="skill-item" data-editable="true" data-skill="After Effects">
+                            <img src="https://img.icons8.com/color/96/adobe-after-effects.png" alt="After Effects" class="skill-image" style="filter: none;">
+                            <span>After Effects</span>
+                        </div>
+                        <div class="skill-item" data-editable="true" data-skill="Capcut">
+                            <img src="https://img.icons8.com/external-tal-revivo-color-tal-revivo/96/external-capcut-video-editing-application-logo-color-tal-revivo.png" alt="Capcut" class="skill-image" style="filter: none;">
+                            <span>Capcut</span>
+                        </div>
+                        <div class="skill-item" data-editable="true" data-skill="Filmora">
+                            <img src="https://img.icons8.com/color/96/filmora.png" alt="Filmora" class="skill-image" style="filter: none;">
+                            <span>Filmora</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skills-category">
+                    <h3>Design Skills</h3>
+                    <div class="skills-grid" id="designSkillsGrid">
+                        <div class="skill-item" data-editable="true" data-skill="Canva">
+                            <img src="https://img.icons8.com/color/96/canva.png" alt="Canva" class="skill-image" style="filter: none;">
+                            <span>Canva</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skills-category">
+                    <h3>Other Skills</h3>
+                    <div class="skills-grid" id="otherSkillsGrid">
+                        <div class="skill-item" data-editable="true" data-skill="Git">
+                            <img src="https://img.icons8.com/color/96/git.png" alt="Git" class="skill-image" style="filter: none;">
+                            <span>Git</span>
+                        </div>
+                        <div class="skill-item" data-editable="true" data-skill="MS Excel">
+                            <img src="https://img.icons8.com/color/96/microsoft-excel-2019.png" alt="MS Excel" class="skill-image" style="filter: none;">
+                            <span>MS Excel</span>
+                        </div>
+                        <div class="skill-item" data-editable="true" data-skill="MS Word">
+                            <img src="https://img.icons8.com/color/96/microsoft-word-2019.png" alt="MS Word" class="skill-image" style="filter: none;">
+                            <span>MS Word</span>
+                        </div>
+                        <div class="skill-item" data-editable="true" data-skill="Teamwork">
+                            <img src="https://img.icons8.com/color/96/teamwork.png" alt="Teamwork" class="skill-image" style="filter: none;">
+                            <span>Teamwork</span>
+                        </div>
+                        <div class="skill-item" data-editable="true" data-skill="Self-motivation">
+                            <img src="https://img.icons8.com/color/96/rocket.png" alt="Self-motivation" class="skill-image" style="filter: none;">
+                            <span>Self-motivation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div id="addProjectBtnContainer" style="display: none; text-align: center; margin-bottom: 2rem;">
+                <button id="showAddProjectModal" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add Project
+                </button>
+            </div>
+            <div class="projects-grid" id="projectsGrid">
+                <div class="project-card" data-editable="true">
+                    <div class="project-icon">
+                        <i class="fas fa-traffic-light"></i>
+                    </div>
+                    <h3>AI Traffic Management System</h3>
+                    <p class="project-type">Final Year Project</p>
+                    <p class="project-description">An intelligent traffic management system that uses AI algorithms to optimize traffic flow and reduce congestion. The system analyzes real-time traffic data and adjusts signal timings dynamically.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">AI/ML</span>
+                        <span class="tech-tag">Django</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>ibramsha122003@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>9965839250</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-linkedin"></i>
+                        <div>
+                            <h4>LinkedIn</h4>
+                            <p id="linkedinContact">Add LinkedIn ID</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Mohamed Ibramsha. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Edit Mode Indicator -->
+    <div id="editModeIndicator" class="edit-mode-indicator" style="display: none;">
+        <i class="fas fa-edit"></i> Edit Mode Active - Click on editable content to modify
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
